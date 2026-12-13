@@ -1,0 +1,25 @@
+# Local environments and Python cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+# Secrets, cryptographic material and local evidence
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+evidence/
+private/
+reports/
+logs/
+artifacts/
+*.sarif
+revisao.json
+antes.json
+depois.json
+# Editors / local artifacts
+.DS_Store
