@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nmaprun scanner="nmap">
+  <host><status state="up"/><address addr="127.0.0.1" addrtype="ipv4"/>
+    <ports><port protocol="tcp" portid="8080"><state state="open"/><service name="http"/></port></ports>
+  </host>
+  <runstats><finished exit="success"/><hosts up="1" down="0" total="1"/></runstats>
+</nmaprun>
