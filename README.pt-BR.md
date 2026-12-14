@@ -2,6 +2,10 @@
 
 Assistente gratuito de terminal para revisar projetos Python no Kali ou em outro Linux. Usa a biblioteca padrão do Python 3.11+ e as regras de análise estática da Agent Edition v0.3 de Wallison Avelino. Licença MIT.
 
+## Triar um download antes de executar
+
+Use `python3 agente.py --download arquivo.zip --json` para triagem local. Veja [origem, reputação e limites](docs/DOWNLOAD_TRIAGE.md#português).
+
 ## Primeira revisão
 
 Na pasta do repositório, execute:

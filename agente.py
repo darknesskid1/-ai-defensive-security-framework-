@@ -9,6 +9,7 @@ import tokenize
 from urllib import error, request
 
 from amostras import inspect_sample
+from downloads import inspect_download, model_summary
 from inventario import read_inventory, run_exercise
 from code_review import review_tree
 from relatorios import compare, read_baseline, sarif
@@ -76,6 +77,10 @@ def explain(report, model):
     prompt = ("Explique em português como um mantenedor pode revisar estas categorias "
               "de alerta estático. Diferencie suspeitas de fatos. Contagens por regra: "
               + json.dumps(totals))
+    return generate_local(prompt, model)
+
+
+def generate_local(prompt, model):
     payload = json.dumps({"model": model, "prompt": prompt, "stream": False}).encode()
     req = request.Request("http://127.0.0.1:11434/api/generate", data=payload,
                           headers={"Content-Type": "application/json"})
@@ -93,6 +98,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("caminho", nargs="?", help="Arquivo ou pasta de código Python")
+    modes.add_argument("--download", metavar="ARQUIVO", help="Triagem de download sem execução ou extração")
     modes.add_argument("--amostra", metavar="ARQUIVO", help="Triagem estática de uma amostra Python")
     modes.add_argument("--nmap-xml", metavar="ARQUIVO", help="Interpretar inventário XML existente")
     modes.add_argument("--exercicio-http", action="store_true", help="Executar exercício HTTP em loopback")
@@ -101,7 +107,46 @@ def main():
     parser.add_argument("--base", help="Comparar com uma revisão JSON anterior")
     formats.add_argument("--json", action="store_true", help="Produzir relatório JSON")
     parser.add_argument("--modelo", help="Pedir explicação ao modelo já instalado no Ollama local")
+    parser.add_argument("--sha256-esperado", help="Hash de referência informado pelo usuário")
+    parser.add_argument("--referencia", help="Rótulo local da origem do hash esperado")
+    parser.add_argument("--consultar-virustotal", action="store_true",
+                        help="Envia apenas o SHA-256 ao VirusTotal; requer VIRUSTOTAL_API_KEY")
     args = parser.parse_args()
+    if args.download is not None:
+        if args.sarif or args.base:
+            parser.error("--download não aceita --sarif nem --base.")
+        try:
+            report = inspect_download(args.download, args.sha256_esperado, args.referencia,
+                                      args.consultar_virustotal)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        if args.modelo:
+            try:
+                report["explicacao_informativa"] = generate_local(model_summary(report), args.modelo)
+            except (OSError, ValueError, TypeError, KeyError, RecursionError):
+                print("Ollama indisponível. As verificações foram preservadas.", file=sys.stderr)
+        if args.json:
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+        else:
+            print(f"SHA-256: {report['sha256']}")
+            print(f"Tamanho: {report['bytes']} bytes | formato: {report['formato']['detectado']}")
+            if report["formato"]["extensao_diverge"]:
+                print("A extensão diverge do formato detectado.")
+            print(f"Referência: {report['referencia']['estado']} | assinatura: {report['assinatura']['estado']}")
+            print(f"VirusTotal: {report['reputacao']['estado']}")
+            if "contagens" in report["reputacao"]:
+                print("Contagens: " + json.dumps(report["reputacao"]["contagens"]))
+            if report["reputacao"]["consultado_em_utc"]:
+                print(f"Consulta (UTC): {report['reputacao']['consultado_em_utc']}")
+            for note in report["limitacoes"]:
+                print(f"Limite: {note}")
+            if "explicacao_informativa" in report:
+                explanation = report['explicacao_informativa']
+                printable = ''.join(c for c in explanation if c in "\n\t" or c.isprintable())
+                print("Explicação do modelo (não é evidência): " + printable)
+        return 0
+    if args.sha256_esperado is not None or args.referencia is not None or args.consultar_virustotal:
+        parser.error("As opções de download exigem --download.")
     if args.amostra or args.nmap_xml or args.exercicio_http:
         if args.sarif or args.modelo or args.base:
             parser.error("Neste modo, use --json para exportar o resultado.")
@@ -140,7 +185,7 @@ def main():
         except (ValueError, OSError) as exc:
             parser.error(str(exc))
     if args.caminho is None:
-        parser.error("Informe um caminho, --amostra, --nmap-xml ou --exercicio-http.")
+        parser.error("Informe um caminho, --download, --amostra, --nmap-xml ou --exercicio-http.")
     if args.sarif and (args.base or args.modelo):
         parser.error("--sarif exporta somente a revisão atual. Use --json para comparação ou IA.")
     try:
