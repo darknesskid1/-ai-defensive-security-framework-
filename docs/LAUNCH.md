@@ -10,7 +10,7 @@ AI Defensive Security Framework is an independent, MIT-licensed community projec
 
 Try the synthetic demonstration, report reproducible issues, contribute improvements or support maintenance via GitHub Sponsors.
 
-Repository (planned): https://github.com/darknesskid1/-ai-defensive-security-framework-
+Repository: https://github.com/darknesskid1/-ai-defensive-security-framework-
 Support: https://github.com/sponsors/darknesskid1
 
 ## Texto de lançamento proposto (Português)
