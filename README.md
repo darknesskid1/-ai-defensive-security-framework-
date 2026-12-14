@@ -20,7 +20,7 @@ An independent project by Wallison Avelino. This community edition focuses on of
 
 ## Quick start
 
-After the public repository is created, use the following commands. For a private preview, run the commands from your existing checkout instead of cloning. Requirements: Python 3.11+ on Linux. The static review uses the Python standard library; no paid API or model is required.
+Clone the public community repository and use the following commands. Requirements: Python 3.11+ on Linux. The static review uses the Python standard library; no paid API or model is required.
 
 ```bash
 git clone https://github.com/darknesskid1/-ai-defensive-security-framework-.git
@@ -41,4 +41,4 @@ Your support helps fund maintenance, reproducible tests, documentation in Englis
 
 [Become a sponsor](https://github.com/sponsors/darknesskid1) · [Funding priorities](docs/SPONSORSHIP.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md)
 
-**Development status:** community release candidate. Public release and new CI results must be verified before announcing availability.
+**Development status:** public community preview; 23 automated tests passed on the initial public snapshot ([CI results](https://github.com/darknesskid1/-ai-defensive-security-framework-/actions/runs/49132199358)). A tagged stable release has not yet been published.
