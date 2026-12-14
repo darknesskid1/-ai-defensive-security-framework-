@@ -41,4 +41,4 @@ Your support helps fund maintenance, reproducible tests, documentation in Englis
 
 [Become a sponsor](https://github.com/sponsors/darknesskid1) · [Funding priorities](docs/SPONSORSHIP.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md)
 
-**Development status:** public community preview; 23 automated tests passed on the initial public snapshot ([CI results](https://github.com/darknesskid1/-ai-defensive-security-framework-/actions/runs/49132199358)). A tagged stable release has not yet been published.
+**Release:** [v0.1.0](https://github.com/darknesskid1/-ai-defensive-security-framework-/releases/tag/v0.1.0), the first public Community Edition release. All 23 automated tests passed on the tagged commit ([CI results](https://github.com/darknesskid1/-ai-defensive-security-framework-/actions/runs/49196380316)). This early release is not a claim of production readiness.
