@@ -6,6 +6,10 @@
 
 An independent project by Wallison Avelino. This community edition focuses on offline analysis and reproducible defensive exercises, not autonomous exploitation. It is intended for systems and files you own or are authorized to review.
 
+## Check a download before running it
+
+Use `python3 agente.py --download artifact.zip --json` for offline triage. See [download triage](docs/DOWNLOAD_TRIAGE.md) for reference hashes, opt-in reputation and limitations.
+
 ## What works in the current code
 
 | Capability | Scope |

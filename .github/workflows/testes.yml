@@ -14,3 +14,5 @@ jobs:
         run: python3 -m unittest -v test_agente
       - name: Verify documented synthetic demo
         run: python3 -m unittest -v test_demo
+      - name: Test download triage without external calls
+        run: python3 -m unittest -v test_downloads
